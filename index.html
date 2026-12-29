@@ -45,6 +45,7 @@ h4{margin:20px 0 6px;font:italic 800 1.35rem 'Barlow Condensed',Impact,sans-seri
 .fd tbody th.move,.fd tbody td{vertical-align:top}
 .fd tbody tr:not(:last-child) td{height:1px}
 .fd tbody{border-bottom:3px solid var(--line)}
+.fd tbody tr.fill td{padding:0;border:0}
 .fd tbody:nth-of-type(even){background:color-mix(in srgb,var(--cobalt) 7%,transparent)}
 .fd button.anim{display:block;width:170px;margin-top:8px;padding:0;border:0;background:#161826;cursor:pointer;color:#fff;font:inherit;border-radius:6px;overflow:hidden}
 .fd button.anim img{display:block;width:100%}
@@ -55,6 +56,17 @@ h4{margin:20px 0 6px;font:italic 800 1.35rem 'Barlow Condensed',Impact,sans-seri
 #player video{display:block;width:100%;max-height:calc(100vh - 190px);cursor:pointer}
 #player .bar{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 #player button{font:inherit;font-size:14px;padding:6px 10px;border-radius:6px;border:1px solid #555c82;background:#242842;color:#eef;cursor:pointer}
+/* character page: portrait and stats in a side box */
+body.wide .wrap{max-width:1120px}
+.char{display:grid;grid-template-columns:minmax(0,1fr) 320px;grid-template-rows:auto 1fr;grid-template-areas:"intro box" "rest box";column-gap:20px}
+.char .intro{grid-area:intro;min-width:0}
+.char .rest{grid-area:rest;min-width:0}
+.box{grid-area:box;align-self:start;margin-top:8px;background:var(--panel);border-top:8px solid var(--cobalt);padding:12px;min-width:0}
+.box .renders img{max-width:100%}
+.box .renders img:not(:only-child){width:calc(50% - 6px)}
+.box table{font-size:.92rem}
+.box th{width:46%}
+@media (max-width:760px){.char{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"intro" "box" "rest"}}
 </style>
 </head>
 <body>
@@ -127,6 +139,24 @@ const app = document.getElementById("app");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const rows = list => "<table>" + list.map(([k,v]) => `<tr><th>${esc(k)}</th><td>${v ? esc(v) : '<span class="mute">Not added yet</span>'}</td></tr>`).join("") + "</table>";
 
+// put the spare height beside a move's thumbnail under its last hit, not between hits
+function tighten(t){
+  const th = t.querySelector("th.move"), btn = th.querySelector("button.anim");
+  let fill = t.querySelector("tr.fill");
+  if (!fill) {
+    if (t.rows.length < 3) return;
+    th.rowSpan += 1;
+    fill = t.insertRow(); fill.className = "fill"; fill.setAttribute("aria-hidden","true");
+    fill.insertCell().colSpan = t.rows[0].cells.length - 1;
+  }
+  const row = t.rows[1], cell = fill.cells[0];
+  cell.style.height = "0";
+  const tall = row.offsetHeight;
+  btn.style.display = "none";
+  const plain = row.offsetHeight;
+  btn.style.display = "";
+  cell.style.height = Math.max(0, tall - plain) + "px";
+}
 function moveTables(f){
   const td = (v,c="",span=1) => `<td class="${c}"${span>1?` rowspan="${span}"`:""}>${esc(v)}</td>`;
   const deg = v => v === "—" ? v : v + "°";
@@ -195,12 +225,23 @@ function render(){
     return;
   }
   const f = fighters.find(x => x.id === location.hash.slice(1));
+  document.body.classList.toggle("wide", !!f);
   if (f) {
-    app.innerHTML = `<a class="back" href="#home">Back to roster</a><h2>${esc(f.name)}</h2>${f.title ? `<div style="display:inline-block;background:var(--cobalt);color:var(--on);font:italic 800 1.4rem 'Barlow Condensed',Impact,sans-serif;padding:4px 28px 4px 12px;clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%)">${esc(f.title)}</div>` : ""}${f.summary.split("\n\n").map(p=>`<p>${esc(p)}</p>`).join("")}<div class="renders">${f.images.map(i=>`<img class="render" src="${esc(i)}" alt="${esc(f.name)} render">`).join("")}</div>
-    <section><h3>Stats</h3>${rows(Object.entries(f.stats))}</section>
-    <section><h3>Special moves</h3>${rows(f.moves)}</section>
+    const paras = f.summary.split("\n\n");
+    const arch = paras[0].startsWith("Archetype:") ? paras.shift().slice(10).trim().replace(/\/\s*/g,"/ ") : "";
+    app.innerHTML = `<a class="back" href="#home">Back to roster</a>
+    <div class="char">
+    <div class="intro"><h2>${esc(f.name)}</h2>${f.title ? `<div style="display:inline-block;background:var(--cobalt);color:var(--on);font:italic 800 1.4rem 'Barlow Condensed',Impact,sans-serif;padding:4px 28px 4px 12px;clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%)">${esc(f.title)}</div>` : ""}${paras.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
+    <aside class="box"><div class="renders">${f.images.map(i=>`<img class="render" src="${esc(i)}" alt="${esc(f.name)} render">`).join("")}</div>${rows([...(arch ? [["Archetype",arch]] : []), ...Object.entries(f.stats)])}</aside>
+    <div class="rest"><section><h3>Special moves</h3>${rows(f.moves)}</section></div>
+    </div>
     ${f.table ? moveTables(f) : f.frames ? `<section><h3>Move data</h3><table><tr><th>Move</th><th>Active</th><th>IASA</th><th>Damage / angle / BKB / KBG</th></tr>${f.frames.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table><p class="mute">Main hits only. Frames are approximate within one frame.</p></section>` : ""}
     <section><h3>Change log</h3>${f.changes.length ? "<ul>"+f.changes.map(c=>`<li>${esc(c)}</li>`).join("")+"</ul>" : '<p class="mute">No changes listed yet.</p>'}</section>`;
+    app.querySelectorAll(".fd button.anim img").forEach(i => {
+      const t = i.closest("tbody");
+      tighten(t);
+      i.addEventListener("load", () => tighten(t));
+    });
     scrollTo(0,0);
     return;
   }
