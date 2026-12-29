@@ -41,6 +41,9 @@ h4{margin:20px 0 6px;font:italic 800 1.35rem 'Barlow Condensed',Impact,sans-seri
 .fd .num{text-align:center}
 .fd .dmg{font-weight:600;font-size:1.15rem}
 .fd .move{font-size:1.02rem}
+.fd tbody th:not(.move){font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);text-align:center;height:1px;padding-bottom:0;border:0}
+.fd tbody th.move,.fd tbody td{vertical-align:top}
+.fd tbody tr:not(:last-child) td{height:1px}
 .fd tbody{border-bottom:3px solid var(--line)}
 .fd tbody:nth-of-type(even){background:color-mix(in srgb,var(--cobalt) 7%,transparent)}
 .fd button.anim{display:block;width:170px;margin-top:8px;padding:0;border:0;background:#161826;cursor:pointer;color:#fff;font:inherit;border-radius:6px;overflow:hidden}
@@ -136,6 +139,8 @@ function moveTables(f){
       if (m.note) notes.push(`${m.name}: ${m.note}`);
       const total = m.windows.reduce((n,w)=>n+w.hits.length,0);
       let first = true;
+      const cols = ["Startup","Active",...(hb?["Hitbox"]:[]),"Damage","Angle","BKB / KBG","IASA",...(air?["Landing lag"]:[])];
+      const head = `<tr class="labels">${cols.map(c=>`<th scope="col">${c}</th>`).join("")}</tr>`;
       const trs = m.windows.map(w => w.hits.map((h,j) => {
         let row = "<tr>";
         if (first) row += `<th class="move" rowspan="${total}">${esc(m.name)}${m.anim?`<button type="button" class="anim" data-anim="${m.anim}" data-id="${f.id}" data-char="${esc(f.name)}" data-name="${esc(m.name)}" aria-label="Play ${esc(m.name)} animation"><img src="vid/${f.id}-${m.anim}.jpg" alt="" loading="lazy"><span>&#9654; Play</span></button>`:""}</th>` + td(m.startup,"num",total);
@@ -145,12 +150,14 @@ function moveTables(f){
         first = false;
         return row + "</tr>";
       }).join("")).join("");
-      return `<tbody>${trs}</tbody>`;
+      const cell = trs.indexOf("</th>", trs.indexOf('<th class="move"')) + 5;
+      const moveCell = trs.slice(4, cell).replace(`rowspan="${total}"`, `rowspan="${total+1}"`);
+      return `<tbody><tr class="labels">${moveCell}${head.slice(head.indexOf("<th"))}<tr>${trs.slice(cell)}</tbody>`;
     }).join("");
-    return `<h4>${esc(g.group)}</h4><div class="scroll"><table class="fd"><thead><tr><th>Move</th><th>Startup</th><th>Active</th>${hb?"<th>Hitbox</th>":""}<th>Damage</th><th>Angle</th><th>BKB / KBG</th><th>IASA</th>${air?"<th>Landing lag</th>":""}</tr></thead>${body}</table></div>`;
+    return `<h4>${esc(g.group)}</h4><div class="scroll"><table class="fd">${body}</table></div>`;
   }).join("");
-  const th = f.throws.map(r=>`<tbody><tr><th class="move">${esc(r[0])}</th>${td(r[1],"num")}${td(r[3],"num dmg")}${td(r[4]+"°","num")}${td(r[5],"num")}${td(r[2],"num")}</tr></tbody>`).join("");
-  return `<section><h3>Move data</h3>${blocks}<h4>Throws</h4><div class="scroll"><table class="fd"><thead><tr><th>Move</th><th>Release</th><th>Damage</th><th>Angle</th><th>BKB / KBG</th><th>IASA</th></tr></thead>${th}</table></div>
+  const th = f.throws.map(r=>`<tbody><tr class="labels"><th class="move" rowspan="2">${esc(r[0])}</th>${["Release","Damage","Angle","BKB / KBG","IASA"].map(c=>`<th scope="col">${c}</th>`).join("")}</tr><tr>${td(r[1],"num")}${td(r[3],"num dmg")}${td(r[4]+"°","num")}${td(r[5],"num")}${td(r[2],"num")}</tr></tbody>`).join("");
+  return `<section><h3>Move data</h3>${blocks}<h4>Throws</h4><div class="scroll"><table class="fd">${th}</table></div>
   ${notes.map(n=>`<p>${esc(n)}</p>`).join("")}<p class="mute">${f.hitNote ? esc(f.hitNote)+" " : ""}Smash frames include the wind-up, without holding the charge. Landing lag shows the L-cancelled value in brackets. Frames are approximate within one frame.${f.table.some(g=>g.moves.some(m=>m.anim))?(f.id==="lyn"?" Animation colours: on most moves Body is orange, Hilt red, Middle magenta and teal and Tip green; up smash and down smash colour them differently.":" Circle colours in the animations mark separate hitboxes."):""}</p></section>`;
 }
 const FAQ = [
