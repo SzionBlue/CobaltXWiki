@@ -55,7 +55,7 @@ h4{margin:20px 0 6px;font:italic 800 1.35rem 'Barlow Condensed',Impact,sans-seri
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1><a href="#home">Cobalt X</a></h1>Character data wiki</div></header>
+<header><div class="wrap"><h1><a href="#home">Cobalt X</a></h1>Character data wiki &nbsp;&middot;&nbsp; <a href="#faq" style="color:inherit;font-weight:700">FAQ</a></div></header>
 <main class="wrap" id="app"></main>
 <script>
 const tails = {
@@ -153,7 +153,40 @@ function moveTables(f){
   return `<section><h3>Move data</h3>${blocks}<h4>Throws</h4><div class="scroll"><table class="fd"><thead><tr><th>Move</th><th>Release</th><th>Damage</th><th>Angle</th><th>BKB / KBG</th><th>IASA</th></tr></thead>${th}</table></div>
   ${notes.map(n=>`<p>${esc(n)}</p>`).join("")}<p class="mute">${f.hitNote ? esc(f.hitNote)+" " : ""}Smash frames include the wind-up, without holding the charge. Landing lag shows the L-cancelled value in brackets. Frames are approximate within one frame.${f.table.some(g=>g.moves.some(m=>m.anim))?(f.id==="lyn"?" Animation colours: on most moves Body is orange, Hilt red, Middle magenta and teal and Tip green; up smash and down smash colour them differently.":" Circle colours in the animations mark separate hitboxes."):""}</p></section>`;
 }
+const FAQ = [
+ ["Frame data columns", [
+  ["Frame", "The game runs at 60 frames per second, so one frame is 1/60 of a second. Frame 1 is the first frame of the move."],
+  ["Startup", "The first frame on which the move can hit."],
+  ["Active", "The frames during which a hitbox is out. \u201c6\u201311\u201d means frame 6 through frame 11."],
+  ["Hitbox", "Which part of the attack the numbers belong to, on characters whose parts differ."],
+  ["Damage", "Percent added to the target."],
+  ["Angle", "Launch direction in degrees: 0\u00b0 is straight forward, 90\u00b0 straight up, 180\u00b0 backward and 270\u00b0 straight down."],
+  ["BKB / KBG", "Base knockback and knockback growth. BKB is how hard the move launches at any percent. KBG is how quickly that launch gets stronger as the target takes damage."],
+  ["IASA", "Short for \u201cinterruptible as soon as\u201d. The point from which you can act out of the move before its animation ends."],
+  ["Landing lag", "How long you are stuck after landing during an aerial. The number in brackets is with an L-cancel."],
+  ["Release", "On throws, the frame the opponent is let go."]]],
+ ["Special values and notes", [
+  ["361\u00b0", "The Sakurai angle. The launch direction depends on how much knockback the hit deals and whether the target is on the ground."],
+  ["363\u00b0, 365\u00b0 and other angles above 361", "Autolink angles. They use the attacker\u2019s movement or position to carry the target into the next hit."],
+  ["Set (for example Set 58)", "Set knockback. The launch does not grow with the target\u2019s percent."],
+  ["Late", "A weaker or different hit that comes later while the move is still out."],
+  ["Windup", "Frames spent getting into a smash attack before the charge point. Smash frame counts include them, without holding the charge."],
+  ["Multi-hit / 7 hits", "The move connects several times."],
+  ["Finisher", "The last hit of a move that has several."],
+  ["Charged, timed or other names in brackets", "A different version of the move, used under the condition named."],
+  ["L-cancel", "Pressing shield just before landing during an aerial, which halves the landing lag."]]],
+ ["Animations", [
+  ["Play", "Opens the move at 60 frames per second. You can pause, step one frame at a time (buttons or arrow keys) and slow it to half or quarter speed."],
+  ["ACTIVE", "Shown in the corner on frames where a hitbox is out."],
+  ["Coloured circles", "The hitboxes. Colours tell separate hitboxes apart."],
+  ["What is not shown", "Hurtboxes, sword trails and other effects."]]]
+];
 function render(){
+  if (location.hash === "#faq") {
+    app.innerHTML = `<a class="back" href="#home">Back to roster</a><h2>FAQ</h2><p>What the terms on the character pages mean.</p>${FAQ.map(([h,list])=>`<section><h3>${esc(h)}</h3>${rows(list)}</section>`).join("")}`;
+    scrollTo(0,0);
+    return;
+  }
   const f = fighters.find(x => x.id === location.hash.slice(1));
   if (f) {
     app.innerHTML = `<a class="back" href="#home">Back to roster</a><h2>${esc(f.name)}</h2>${f.title ? `<div style="display:inline-block;background:var(--cobalt);color:var(--on);font:italic 800 1.4rem 'Barlow Condensed',Impact,sans-serif;padding:4px 28px 4px 12px;clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%)">${esc(f.title)}</div>` : ""}${f.summary.split("\n\n").map(p=>`<p>${esc(p)}</p>`).join("")}<div class="renders">${f.images.map(i=>`<img class="render" src="${esc(i)}" alt="${esc(f.name)} render">`).join("")}</div>
