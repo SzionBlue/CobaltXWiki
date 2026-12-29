@@ -232,7 +232,7 @@ function render(){
     app.innerHTML = `<a class="back" href="#home">Back to roster</a>
     <div class="char">
     <div class="intro"><h2>${esc(f.name)}</h2>${f.title ? `<div style="display:inline-block;background:var(--cobalt);color:var(--on);font:italic 800 1.4rem 'Barlow Condensed',Impact,sans-serif;padding:4px 28px 4px 12px;clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%)">${esc(f.title)}</div>` : ""}${paras.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
-    <aside class="box"><div class="renders">${f.images.map(i=>`<img class="render" src="${esc(i)}" alt="${esc(f.name)} render">`).join("")}</div>${rows([...(arch ? [["Archetype",arch]] : []), ...Object.entries(f.stats)])}</aside>
+    <aside class="box"><div class="renders">${f.images.map(i=>`<img class="render" src="${esc(i)}" alt="${esc(f.name)} render">`).join("")}</div>${rows([...(arch ? [["Archetype",arch]] : []), ...Object.entries(f.stats).filter(([k]) => !k.startsWith("Landing lag"))])}</aside>
     <div class="rest"><section><h3>Special moves</h3>${rows(f.moves)}</section></div>
     </div>
     ${f.table ? moveTables(f) : f.frames ? `<section><h3>Move data</h3><table><tr><th>Move</th><th>Active</th><th>IASA</th><th>Damage / angle / BKB / KBG</th></tr>${f.frames.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table><p class="mute">Main hits only. Frames are approximate within one frame.</p></section>` : ""}
