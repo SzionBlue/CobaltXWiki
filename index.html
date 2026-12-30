@@ -213,6 +213,7 @@ const tileArt = x => {
   const base = `<img src="${esc(x.images[0])}" alt="" loading="lazy">`;
   return HOVER[x.id] ? `<span class="swap">${base}<img src="${HOVER[x.id]}" alt=""></span>` : base;
 };
+const SHOW_CHALLENGERS = false;
 const challenger = ["","2","3","4"].map(n => `<div class="challenger" role="img" aria-label="Mystery character: challenger approaching"><img src="img/challenger${n}.png" alt=""><span class="tape">Challenger<br>approaching</span>???</div>`).join("");
 const fighters = roster.map(r => written[r.id] ? {...written[r.id], images: r.images} : {
   ...r, summary: "Writeup coming soon.",
@@ -403,7 +404,7 @@ function render(){
     const hits = fighters.filter(x => x.name.toLowerCase().includes(q.value.toLowerCase()));
     document.getElementById("list").innerHTML = hits.map(x => `<a href="#${x.id}">${tileArt(x)}${esc(x.name)}</a>`).join("") || '<p class="mute">No character matches that name.</p>';
     // an unannounced newcomer: a silhouette tile with no page yet, hidden while searching
-    if (!document.getElementById("q").value.trim()) document.getElementById("list").insertAdjacentHTML("beforeend", challenger);
+    if (SHOW_CHALLENGERS && !document.getElementById("q").value.trim()) document.getElementById("list").insertAdjacentHTML("beforeend", challenger);
   };
   q.oninput = draw;
   draw();
