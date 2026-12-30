@@ -102,11 +102,13 @@ input:focus{outline:2px solid var(--cyan)}
 .reel{border:2px solid var(--line)}
 .roster a{padding-left:6px;padding-right:22px;font-size:1rem;line-height:1.15}
 .vs>*{white-space:nowrap}
+.vs{flex-wrap:wrap;justify-content:center;max-width:100%}
+@media (max-width:520px){.vs{font-size:1rem}.vs>*{padding:3px 16px}}
 body.wide .logo{width:min(280px,70%)}
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1><a href="#home"><img class="logo" src="img/logo.png" alt="Cobalt X" width="900" height="429"></a></h1><nav class="vs"><span>Character data wiki</span><a href="#faq">FAQ</a></nav></div></header>
+<header><div class="wrap"><h1><a href="#home"><img class="logo" src="img/logo.png" alt="Cobalt X" width="900" height="429"></a></h1><nav class="vs"><span>Character data wiki</span><a href="#tournaments">Tournaments</a><a href="#faq">FAQ</a></nav></div></header>
 <main class="wrap" id="app"></main>
 <script>
 const tails = {
@@ -300,7 +302,15 @@ function startReel(box){
   };
   requestAnimationFrame(tick);
 }
+// the creator's YouTube playlist of tournament VODs
+const PLAYLIST = "PLfm1xv26caVk";
 function render(){
+  if (location.hash === "#tournaments") {
+    document.body.classList.remove("wide");
+    app.innerHTML = `<a class="back" href="#home">Back to roster</a><h2>Tournament VODs</h2><iframe class="trailer" src="https://www.youtube-nocookie.com/embed/videoseries?list=${PLAYLIST}" title="Cobalt X tournament VODs" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p class="mute">Use the list button in the player to pick a match. <a href="https://www.youtube.com/playlist?list=${PLAYLIST}">Open the playlist on YouTube</a></p>`;
+    scrollTo(0,0);
+    return;
+  }
   if (location.hash === "#faq") {
     app.innerHTML = `<a class="back" href="#home">Back to roster</a><h2>FAQ</h2><p>What the terms on the character pages mean.</p>${FAQ.map(([h,list])=>`<section><h3>${esc(h)}</h3>${rows(list)}</section>`).join("")}`;
     scrollTo(0,0);
