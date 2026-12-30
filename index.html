@@ -110,6 +110,10 @@ body.wide .logo{width:min(280px,70%)}
 .swap img{grid-area:1/1;transition:opacity .6s ease}
 .swap img+img,.roster a:hover .swap img,.roster a:focus-visible .swap img{opacity:0}
 .roster a:hover .swap img+img,.roster a:focus-visible .swap img+img{opacity:1}
+.renders .swap{width:100%;grid-template-columns:minmax(0,1fr);justify-items:center}
+.box .renders .swap img:not(:only-child){width:auto}
+.swap.pause:hover img{transition:opacity .9s ease .6s;opacity:0}
+.swap.pause:hover img+img{opacity:1}
 </style>
 </head>
 <body>
@@ -335,7 +339,7 @@ function render(){
     app.innerHTML = `
     <div class="char">
     <div class="intro"><h2>${esc(f.name)}</h2>${f.title ? `<div style="display:inline-block;background:var(--cobalt);color:var(--on);font:italic 800 1.4rem 'Barlow Condensed',Impact,sans-serif;padding:4px 28px 4px 12px;clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%)">${esc(f.title)}</div>` : ""}${paras.map(p=>p.startsWith("## ") ? `<h3>${esc(p.slice(3))}</h3>` : `<p>${esc(p)}</p>`).join("")}${TRAILERS[f.id] ? `<iframe class="trailer" src="https://www.youtube-nocookie.com/embed/${TRAILERS[f.id]}" title="${esc(f.name)} release trailer by KingJigglypuff" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p class="mute">Release trailer by KingJigglypuff. <a href="https://youtu.be/${TRAILERS[f.id]}">Watch on YouTube</a></p>` : f.clip ? `<video class="showcase" src="vid/${f.clip}.mp4" poster="vid/${f.clip}.jpg" autoplay muted loop playsinline preload="metadata" aria-label="${esc(f.name)} gameplay clip"></video>` : ""}</div>
-    <aside class="box"><div class="renders">${f.images.map(i=>`<img class="render" src="${esc(i)}" alt="${esc(f.name)} render">`).join("")}</div>${rows([...(arch ? [["Archetype",arch]] : []), ...Object.entries(f.stats).filter(([k]) => !k.startsWith("Landing lag"))])}</aside>
+    <aside class="box"><div class="renders">${f.images.map(i=>{ const base = `<img class="render" src="${esc(i)}" alt="${esc(f.name)} render">`; return HOVER[f.id] ? `<span class="swap pause">${base}<img class="render" src="${HOVER[f.id]}" alt=""></span>` : base; }).join("")}</div>${rows([...(arch ? [["Archetype",arch]] : []), ...Object.entries(f.stats).filter(([k]) => !k.startsWith("Landing lag"))])}</aside>
     <div class="rest"><section><h3>Special moves</h3>${rows(f.moves)}</section></div>
     </div>
     ${f.table ? moveTables(f) : f.frames ? `<section><h3>Move data</h3><table><tr><th>Move</th><th>Active</th><th>IASA</th><th>Damage / angle / BKB / KBG</th></tr>${f.frames.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table><p class="mute">Main hits only. Frames are approximate within one frame.</p></section>` : ""}
