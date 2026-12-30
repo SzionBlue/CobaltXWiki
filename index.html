@@ -191,7 +191,7 @@ for (const f of fighters) { Object.assign(f, TABLES[f.id] || {}); if (f.id === "
 // gameplay loops shown under a character's writeup (vid/<name>.mp4 and .jpg)
 // release trailers on YouTube, shown on the character page in place of the gameplay loop
 const TRAILERS = {"sceptile": "Ls_WZuEyJ8w", "dark-samus": "oHPJO46pQeU", "zero": "J8h7-3636OM"};
-const CLIPS = {"chrom": "chrom-showcase", "dark-pit": "dark-pit-showcase", "pyra": "pyra-showcase", "ryu": "ryu-showcase", "sceptile": "sceptile-showcase", "shadow": "shadow-showcase", "silver": "silver-showcase", "sora": "sora-showcase", "tails": "tails-showcase", "zeraora": "zeraora-showcase"};
+const CLIPS = {"chrom": "chrom-showcase", "dark-pit": "dark-pit-showcase", "masked-man": "masked-man-showcase", "pyra": "pyra-showcase", "ryu": "ryu-showcase", "sceptile": "sceptile-showcase", "shadow": "shadow-showcase", "silver": "silver-showcase", "sora": "sora-showcase", "tails": "tails-showcase", "zeraora": "zeraora-showcase"};
 for (const f of fighters) if (CLIPS[f.id]) f.clip = CLIPS[f.id];
 const app = document.getElementById("app");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
