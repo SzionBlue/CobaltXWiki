@@ -207,7 +207,7 @@ const tileArt = x => {
   const base = `<img src="${esc(x.images[0])}" alt="" loading="lazy">`;
   return HOVER[x.id] ? `<span class="swap">${base}<img src="${HOVER[x.id]}" alt=""></span>` : base;
 };
-const challenger = `<div class="challenger" role="img" aria-label="Mystery character: challenger approaching"><img src="img/challenger.png" alt=""><span class="tape">Challenger<br>approaching</span>???</div>`;
+const challenger = ["","2","3","4"].map(n => `<div class="challenger" role="img" aria-label="Mystery character: challenger approaching"><img src="img/challenger${n}.png" alt=""><span class="tape">Challenger<br>approaching</span>???</div>`).join("");
 const fighters = roster.map(r => written[r.id] ? {...written[r.id], images: r.images} : {
   ...r, summary: "Writeup coming soon.",
   stats: {Weight:"", "Walk speed":"", "Run speed":"", "Air speed":"", "Fall speed":""},
