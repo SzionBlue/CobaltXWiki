@@ -74,10 +74,43 @@ body.wide .wrap{max-width:1120px}
 .box table{font-size:.92rem}
 .box th{width:46%}
 @media (max-width:760px){.char{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"intro" "box" "rest"}}
+
+/* game look: the character select screen's deep blue streaks and slanted tiles. Dark in every mode. */
+:root:root:root{color-scheme:dark;--bg:#030513;--panel:rgba(12,20,52,.9);--ink:#eaf1ff;--mute:#9fb0dd;--line:#2a3b74;--cobalt:#1668e8;--on:#fff;--cyan:#4fe3ff}
+html{background:#030513}
+body{background:transparent;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(ellipse 45% 40% at 92% 14%,rgba(60,240,255,.5),transparent 70%),
+ radial-gradient(ellipse 55% 50% at 50% 45%,rgba(3,5,19,.92),rgba(3,5,19,.35) 70%,transparent),
+ repeating-conic-gradient(from 8deg at 50% 45%,transparent 0 5deg,rgba(30,80,220,.28) 7deg,transparent 10deg 17deg,rgba(0,150,160,.2) 19deg,transparent 23deg),
+ radial-gradient(ellipse at 50% 45%,#0a1550,#030513 75%)}
+header{background:none;clip-path:none;padding:18px 20px 6px;text-align:center}
+h1{font-size:0}
+.logo{display:block;width:min(440px,82%);height:auto;margin:0 auto;filter:drop-shadow(0 0 2px rgba(150,235,255,.55)) drop-shadow(0 0 22px rgba(40,140,255,.55))}
+.vs{display:inline-flex;align-items:stretch;gap:4px;margin-top:10px;font:italic 800 1.15rem 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.vs>*{padding:3px 22px;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.vs span{background:linear-gradient(#a9c3c9,#7b9aa3);color:#08101c}
+.vs a{background:linear-gradient(#8ff5c8,#2fbf8e);color:#062318;text-decoration:none}
+.vs a:hover,.vs a:focus-visible{background:#fff}
+.back{color:var(--cyan)}
+a{color:var(--cyan)}
+h2{text-shadow:0 0 18px rgba(40,140,255,.8)}
+h4{color:var(--cyan)}
+section,.box{border:1px solid var(--line)}
+.box{border-top:8px solid var(--cobalt)}
+input{background:var(--panel);border-color:var(--line)}
+input:focus{outline:2px solid var(--cyan)}
+.roster{gap:6px}
+.roster a{border:0;text-align:center;padding:6px 14px 8px;color:var(--ink);background:linear-gradient(165deg,#24388a,#0a1134 55%,#060a22);clip-path:polygon(22px 0,100% 0,calc(100% - 22px) 100%,0 100%);font:italic 800 1.1rem 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase}
+.roster a:hover,.roster a:focus-visible{background:linear-gradient(165deg,#7ff0ff,#1668e8 60%,#0b2f8f);color:#fff;outline:0;text-shadow:0 1px 3px #000}
+.reel{border:2px solid var(--line)}
+.roster a{padding-left:6px;padding-right:22px;font-size:1rem;line-height:1.15}
+.vs>*{white-space:nowrap}
+body.wide .logo{width:min(280px,70%)}
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1><a href="#home">Cobalt X</a></h1>Character data wiki &nbsp;&middot;&nbsp; <a href="#faq" style="color:inherit;font-weight:700">FAQ</a></div></header>
+<header><div class="wrap"><h1><a href="#home"><img class="logo" src="img/logo.png" alt="Cobalt X" width="900" height="429"></a></h1><nav class="vs"><span>Character data wiki</span><a href="#faq">FAQ</a></nav></div></header>
 <main class="wrap" id="app"></main>
 <script>
 const tails = {
