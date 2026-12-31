@@ -126,7 +126,9 @@ body.wide .logo{width:min(280px,70%)}
 .secret span+span{opacity:0}
 .skins button:hover .secret span{opacity:0;transition:opacity 2.5s ease 2.5s}
 .skins button:hover .secret span+span{opacity:1}
-.box .renders:has(.skins button[data-art]:hover) .swap.costumes img.on{animation:art-out 2.5s ease 2.5s forwards}
+/* one timer from the moment of hover: clicking mid-hover must not restart it or bring the render back */
+.box .renders:has(.skins button[data-art]:hover) .swap.costumes img{transition:none}
+.box .renders:has(.skins button[data-art]:hover) .swap.costumes img:not(.alt-art){animation:art-out 2.5s ease 2.5s forwards}
 .box .renders:has(.skins button[data-art]:hover) .swap.costumes img.alt-art{animation:art-in 2.5s ease 2.5s forwards}
 @keyframes art-out{to{opacity:0}}
 @keyframes art-in{to{opacity:1}}
