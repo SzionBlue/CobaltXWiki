@@ -112,8 +112,14 @@ input:focus{outline:2px solid var(--cyan)}
 .pager{display:flex;justify-content:space-between;gap:12px}
 .pager a{display:flex;align-items:center;gap:8px;padding:6px 14px;background:var(--panel);color:var(--ink);text-decoration:none;font:italic 800 1rem 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase}
 .pager a:hover,.pager a:focus-visible{background:var(--cobalt);color:var(--on)}
-@media (min-width:1260px){.pager a{position:fixed;top:50%;transform:translateY(-50%);flex-direction:column;width:82px;padding:14px 4px;font-size:.85rem;text-align:center;line-height:1.15;z-index:5}.pager .prev{left:4px}.pager .next{right:4px;flex-direction:column-reverse}}
+@media (min-width:1260px){.pager .prev,.pager .next{position:fixed}.pager a{top:50%;transform:translateY(-50%);flex-direction:column;width:82px;padding:14px 4px;font-size:.85rem;text-align:center;line-height:1.15;z-index:5}.pager .prev{left:4px}.pager .next{right:4px;flex-direction:column-reverse}}
 header .wrap{max-width:1120px}
+.pager a{position:relative}
+.pager .peek{position:absolute;top:calc(100% + 6px);width:150px;height:188px;object-fit:contain;padding:6px;background:linear-gradient(165deg,#24388a,#0a1134 55%,#060a22);border:2px solid var(--cobalt);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s,visibility .35s;z-index:6}
+.pager .prev .peek{left:0}.pager .next .peek{right:0}
+@media (hover:hover){.pager a:hover .peek{opacity:1;visibility:visible}}
+.pager a:focus-visible .peek{opacity:1;visibility:visible}
+@media (min-width:1260px){.pager .peek{top:50%;transform:translateY(-50%)}.pager .prev .peek{left:calc(100% + 8px)}.pager .next .peek{right:calc(100% + 8px)}}
 .vs>*{white-space:nowrap}
 .vs{flex-wrap:wrap;justify-content:center;max-width:100%}
 @media (max-width:520px){.vs{font-size:1rem}.vs>*{padding:3px 16px}}
@@ -347,6 +353,8 @@ const changelogEntry = ([id, list]) => {
   const src = COSTUMES[id] ? COSTUMES[id][0][1] : f.images[0];
   return `<section class="patch"><a href="#${id}"><img src="${esc(src)}" alt="${esc(f.name)} render" loading="lazy"></a><div><h2><a href="#${id}">${esc(f.name)}</a></h2>${bullets(list)}</div></section>`;
 };
+// the small render that fades in over a previous / next button
+const peek = f => `<img class="peek" src="${esc(COSTUMES[f.id] ? COSTUMES[f.id][0][1] : f.images[0])}" alt="">`;
 function startReel(box){
   const list = fighters.filter(f => f.clip);
   for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
@@ -417,7 +425,7 @@ function render(){
     const at = fighters.indexOf(f), step = n => fighters[(at + n + fighters.length) % fighters.length];
     const prev = step(-1), next = step(1);
     app.innerHTML = `
-    <nav class="pager" aria-label="Other characters"><a class="prev" href="#${prev.id}" aria-label="Previous character: ${esc(prev.name)}"><b aria-hidden="true">&#9664;</b><span>${esc(prev.name)}</span></a><a class="next" href="#${next.id}" aria-label="Next character: ${esc(next.name)}"><span>${esc(next.name)}</span><b aria-hidden="true">&#9654;</b></a></nav>
+    <nav class="pager" aria-label="Other characters"><a class="prev" href="#${prev.id}" aria-label="Previous character: ${esc(prev.name)}"><b aria-hidden="true">&#9664;</b><span>${esc(prev.name)}</span>${peek(prev)}</a><a class="next" href="#${next.id}" aria-label="Next character: ${esc(next.name)}"><span>${esc(next.name)}</span><b aria-hidden="true">&#9654;</b>${peek(next)}</a></nav>
     <div class="char">
     <div class="intro"><h2>${esc(f.name)}</h2>${titleTag(f)}${paras.map(p=>p.startsWith("## ") ? `<h3>${esc(p.slice(3))}</h3>` : `<p>${esc(p)}</p>`).join("")}${TRAILERS[f.id] ? `<iframe class="trailer" src="https://www.youtube-nocookie.com/embed/${TRAILERS[f.id]}" title="${esc(f.name)} release trailer by KingJigglypuff" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p class="mute">Release trailer by KingJigglypuff. <a href="https://youtu.be/${TRAILERS[f.id]}">Watch on YouTube</a></p>` : f.clip ? `<video class="showcase" src="vid/${f.clip}.mp4" poster="vid/${f.clip}.jpg" autoplay muted loop playsinline preload="metadata" aria-label="${esc(f.name)} gameplay clip"></video>` : ""}</div>
     <aside class="box"><div class="renders">${COSTUMES[f.id] ? costumeArt(f) : f.images.map(i=>{ const base = `<img class="render" src="${esc(i)}" alt="${esc(f.name)} render">`; return HOVER[f.id] ? `<span class="swap pause">${base}<img class="render" src="${HOVER[f.id]}" alt=""></span>` : base; }).join("")}</div>${rows([...(arch ? [["Archetype",arch]] : []), ...Object.entries(f.stats).filter(([k]) => !k.startsWith("Landing lag"))])}</aside>
