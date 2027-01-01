@@ -237,12 +237,9 @@ document.addEventListener("click", e => {
   buttons.forEach(b => b.setAttribute("aria-pressed", b === button));
   button.parentNode.previousElementSibling.querySelectorAll("img").forEach((img, i) => img.classList.toggle("on", buttons[i] === button));
 });
-// a second render that fades in when a roster tile is hovered
+// a second render that fades in on a character's own page
 const HOVER = {lyn: "img/lyn-skin.png"};
-const tileArt = x => {
-  const base = `<img src="${esc(x.images[0])}" alt="" loading="lazy">`;
-  return HOVER[x.id] ? `<span class="swap">${base}<img src="${HOVER[x.id]}" alt=""></span>` : base;
-};
+const tileArt = x => `<img src="${esc(x.images[0])}" alt="" loading="lazy">`;
 const SHOW_CHALLENGERS = false;
 const challenger = ["","2","3","4"].map(n => `<div class="challenger" role="img" aria-label="Mystery character: challenger approaching"><img src="img/challenger${n}.png" alt=""><span class="tape">Challenger<br>approaching</span>???</div>`).join("");
 const fighters = roster.map(r => written[r.id] ? {...written[r.id], images: r.images} : {
