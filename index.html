@@ -108,6 +108,7 @@ input:focus{outline:2px solid var(--cyan)}
 .roster a:hover,.roster a:focus-visible{background:linear-gradient(165deg,#7ff0ff,#1668e8 60%,#0b2f8f);color:#fff;outline:0;text-shadow:0 1px 3px #000}
 .reel{border:2px solid var(--line)}
 .roster a{padding-left:6px;padding-right:22px;font-size:1rem;line-height:1.15}
+@media (min-width:900px){.roster{grid-template-columns:repeat(7,minmax(0,1fr));width:min(1160px,calc(100vw - 48px));margin-left:50%;transform:translateX(-50%)}}
 .vs>*{white-space:nowrap}
 .vs{flex-wrap:wrap;justify-content:center;max-width:100%}
 @media (max-width:520px){.vs{font-size:1rem}.vs>*{padding:3px 16px}}
