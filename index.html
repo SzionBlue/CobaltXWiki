@@ -89,7 +89,7 @@ header{background:none;clip-path:none;padding:18px 20px 6px;text-align:center}
 h1{font-size:0}
 .logo{display:block;width:min(440px,82%);height:auto;margin:0 auto;filter:drop-shadow(0 0 2px rgba(150,235,255,.55)) drop-shadow(0 0 22px rgba(40,140,255,.55))}
 .vs{display:inline-flex;align-items:stretch;gap:4px;margin-top:10px;font:italic 800 1.15rem 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em}
-.vs>*{padding:3px 22px;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.vs>*{padding:3px 16px;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
 .vs{gap:8px}
 .vs a{position:relative;isolation:isolate;color:#08101c;text-decoration:none}
 .vs>a{clip-path:none}
@@ -109,6 +109,11 @@ input:focus{outline:2px solid var(--cyan)}
 .reel{border:2px solid var(--line)}
 .roster a{padding-left:6px;padding-right:22px;font-size:1rem;line-height:1.15}
 @media (min-width:900px){.roster{grid-template-columns:repeat(7,minmax(0,1fr));width:min(1160px,calc(100vw - 48px));margin-left:50%;transform:translateX(-50%)}}
+.pager{display:flex;justify-content:space-between;gap:12px}
+.pager a{display:flex;align-items:center;gap:8px;padding:6px 14px;background:var(--panel);color:var(--ink);text-decoration:none;font:italic 800 1rem 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase}
+.pager a:hover,.pager a:focus-visible{background:var(--cobalt);color:var(--on)}
+@media (min-width:1260px){.pager a{position:fixed;top:50%;transform:translateY(-50%);flex-direction:column;width:82px;padding:14px 4px;font-size:.85rem;text-align:center;line-height:1.15;z-index:5}.pager .prev{left:4px}.pager .next{right:4px;flex-direction:column-reverse}}
+header .wrap{max-width:1120px}
 .vs>*{white-space:nowrap}
 .vs{flex-wrap:wrap;justify-content:center;max-width:100%}
 @media (max-width:520px){.vs{font-size:1rem}.vs>*{padding:3px 16px}}
@@ -153,7 +158,7 @@ footer b{display:block;font-size:2.2rem;color:var(--ink);text-shadow:0 0 18px rg
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1><a href="#home"><img class="logo" src="img/logo.png" alt="Cobalt X" width="900" height="429"></a></h1><nav class="vs"><a href="#home">Home</a><a href="#tournaments">Tournaments</a><a href="#faq">FAQ</a><a href="#changelog">Changelog</a><a href="https://brawlonline.net" target="_blank" rel="noopener">Play Online</a></nav></div></header>
+<header><div class="wrap"><h1><a href="#home"><img class="logo" src="img/logo.png" alt="Cobalt X" width="900" height="429"></a></h1><nav class="vs"><a href="#home">Home</a><a href="#characters">Characters</a><a href="#tournaments">Tournaments</a><a href="#faq">FAQ</a><a href="#changelog">Changelog</a><a href="https://brawlonline.net" target="_blank" rel="noopener">Play Online</a></nav></div></header>
 <main class="wrap" id="app"></main>
 <footer hidden><img src="img/sig-lucario.png" alt="Szion's Lucario costume" width="498" height="480"><p>Cobalt X by<b>Szion and Happymilla</b><span>Special Thanks<strong>KingJigglypuff</strong></span></p><img src="img/sig-lyn.png" alt="Szion's Lyn costume" width="506" height="480"></footer>
 <script>
@@ -332,7 +337,7 @@ const FAQ = [
 ];
 // highlight reel on the roster page: plays every character's clip in turn, one download at a time
 // patch notes, newest first: the page sorts each patch's characters by name
-const PATCHES = [{version: "1.37", changes: {"bandana-dee": ["Nair given a landing hitbox"], "blaziken": ["Nair: damage 8/10 > 9/9, KBG 106 > 80", "Bair: no longer turns around", "Zair: can be turned around on-hit from aerials", "Side B: early/late KBG 78 > 100/85, angle 55 > 361", "Aerial Up B: KBG 75 > 90"], "chrom": ["Nair: angle 45 > 361, hit 2 damage 9 > 11", "Fair: angle 361 > 45, mid hit angle 361 > 50", "Bair: angle 40 > 361", "Down throw: throw release damage 9 > 7 uncompensated, IASA 53 > 52"], "corrin": ["Side B: pin kick no longer turns around on landing (KJP)"], "cloud": ["Debugged double height increase on aerial Side B", "Grab: grabbox pulled inward 1 unit"], "isaac": ["Flame wave: startup 14 > 15, flame multihit speed modifier 1.2x > 0.9x, IASA pushed 4f later", "Fizz: no longer heals 4% on activation, initial dash drops from 1.5 to 1.4 (alongside run dropping from 1.4 to 1.3)", "Dash attack: KBG 100 > 115, angle 85/80/70 > all 60", "Nair: autocancel window pushed 4f later", "Fair: BKB 45 > 35", "Bair: angle 38 > 361", "Uair: sweetspot BKB 50 > 40", "Down smash: IASA 43 > 45", "Grabs: made closer to the original PM variants, no longer a long range deadzone grab", "Down throw: BKB 65 > 80, KBG 90 > 70", "Fixed a bug where returning to djinn-less gave Isaac 1.45 run speed instead of 1.4"], "pac-man": ["Hydrant: aerial drop hitbox angle 361 > 60, BKB and KBG reversed (68 base / 60 growth > 60 base / 68 growth)", "Dash attack: damage 5 > 3, no longer clankable", "Dtilt: size 4.8 > 4, no longer clankable", "Grab: frame 14 > 12, matches the visual more closely", "Down throw: IASA pushed 6f later"], "robin": ["Fsmash: BKB 45 > 53, KBG 92 > 90, damage 15 > 16", "Fair: KBG 88 > 100, angle 66 > 55, landing lag 24 > 22", "Uair: KBG 96 > 102, landing lag 24 > 22", "Arcfire: no longer a circle hitbox at the base of the pillar, now properly generates a pillar hitbox facing left and facing right. Hit count 6 > 5", "Thunder: startup 20 > 17, IASA 46 > 42", "Dtilt: angle 35 > 50, BKB 45 > 50, KBG 45 > 50", "Ftilt: angle 361 > 36"], "shadow": ["Chaos Spear: IASA pushed 3f later"], "lucina": ["Neutral B / Side B: Neutral B re-allows the use of Side B if Neutral B connects"], "lyn": ["Sweetspot system revised: arm/hilt/blade sweetspot > hilt/blade (3 hitboxes > 2)", "Fair: startup pushed a frame later, 6 > 7 (prevents reverse hits that always sweetspot, and prevents the arm hitbox from touching the enemy early in places that should sweetspot in the new system)"], "mythra": ["Fthrow: throw release damage 3 > 5"], "tails": ["Nair: landing lag 18 > 20, autocancel window 35 > 38", "Bair: sweetspot angle 35 > 361", "Uair: no longer forces forward angle (can reverse hit)", "Utilt: IASA 32 > 34"], "young-link": ["Dash attack: IASA +3", "Up smash: IASA -6", "Down smash: outside hit angle 361 > 30"], "zeraora": ["Up smash: 2nd hit damage 7 > 8, KBG 100 > 140, angle 90 > 88", "Dash grab: animation fixed, grabbox frame 8 > 11", "Side B: damage 17 > 16 in PF", "Plasma Fist (charged): damage 18 > 20, angle 361 > 65. Later hits damage 16/14 > 19/18"], "hero": ["Heal: 7.5% > 4%"]}}];
+const PATCHES = [{version: "1.37", changes: {"bandana-dee": ["Nair given a landing hitbox"], "blaziken": ["Nair: damage 8/10 > 9/9, KBG 106 > 80", "Bair: no longer turns around", "Zair: can be turned around on-hit from aerials", "Side B: early/late KBG 78 > 100/85, angle 55 > 361", "Aerial Up B: KBG 75 > 90"], "chrom": ["Nair: angle 45 > 361, hit 2 damage 9 > 11", "Fair: angle 361 > 45, mid hit angle 361 > 50", "Bair: angle 40 > 361", "Down throw: throw release damage 9 > 7 uncompensated, IASA 53 > 52"], "corrin": ["Side B: pin kick no longer turns around on landing (KJP)"], "cloud": ["Debugged double height increase on aerial Side B", "Grab: grabbox pulled inward 1 unit"], "isaac": ["Flame wave: startup 14 > 15, flame multihit speed modifier 1.2x > 0.9x, IASA pushed 4f later", "Fizz: no longer heals 4% on activation, initial dash drops from 1.5 to 1.4 (alongside run dropping from 1.4 to 1.3)", "Dash attack: KBG 100 > 115, angle 85/80/70 > all 60", "Nair: autocancel window pushed 4f later", "Fair: BKB 45 > 35", "Bair: angle 38 > 361", "Uair: sweetspot BKB 50 > 40", "Down smash: IASA 43 > 45", "Grabs: made closer to the original PM variants, no longer a long range deadzone grab", "Down throw: BKB 65 > 80, KBG 90 > 70", "Fixed a bug where returning to djinn-less gave Isaac 1.45 run speed instead of 1.4"], "pac-man": ["Hydrant: aerial drop hitbox angle 361 > 60, BKB and KBG reversed (68 base / 60 growth > 60 base / 68 growth)", "Dash attack: damage 5 > 3, no longer clankable", "Dtilt: size 4.8 > 4, no longer clankable", "Grab: frame 14 > 12, matches the visual more closely", "Down throw: IASA pushed 6f later"], "robin": ["Fsmash: BKB 45 > 53, KBG 92 > 90, damage 15 > 16", "Fair: KBG 88 > 100, angle 66 > 55, landing lag 24 > 22", "Uair: KBG 96 > 102, landing lag 24 > 22", "Arcfire: no longer a circle hitbox at the base of the pillar, now properly generates a pillar hitbox facing left and facing right. Hit count 6 > 5", "Thunder: startup 20 > 17, IASA 46 > 42", "Dtilt: angle 35 > 50, BKB 45 > 50, KBG 45 > 50", "Ftilt: angle 361 > 36"], "shadow": ["Chaos Spear: IASA pushed 3f later", "Utilt: IASA 28 > 31"], "lucina": ["Neutral B / Side B: Neutral B re-allows the use of Side B if Neutral B connects"], "lyn": ["Sweetspot system revised: arm/hilt/blade sweetspot > hilt/blade (3 hitboxes > 2)", "Fair: startup pushed a frame later, 6 > 7 (prevents reverse hits that always sweetspot, and prevents the arm hitbox from touching the enemy early in places that should sweetspot in the new system)"], "mythra": ["Fthrow: throw release damage 3 > 5"], "tails": ["Nair: landing lag 18 > 20, autocancel window 35 > 38", "Bair: sweetspot angle 35 > 361", "Uair: no longer forces forward angle (can reverse hit)", "Utilt: IASA 32 > 34"], "young-link": ["Dash attack: IASA +3", "Up smash: IASA -6", "Down smash: outside hit angle 361 > 30"], "zeraora": ["Up smash: 2nd hit damage 7 > 8, KBG 100 > 140, angle 90 > 88", "Dash grab: animation fixed, grabbox frame 8 > 11", "Side B: damage 17 > 16 in PF", "Plasma Fist (charged): damage 18 > 20, angle 361 > 65. Later hits damage 16/14 > 19/18"], "hero": ["Heal: 7.5% > 4%"]}}];
 const titleTag = f => f.title ? `<div style="display:inline-block;background:var(--cobalt);color:var(--on);font:italic 800 1.4rem 'Barlow Condensed',Impact,sans-serif;padding:4px 28px 4px 12px;clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%)">${esc(f.title)}</div>` : "";
 const bullets = list => "<ul>" + list.map(c => `<li>${esc(c)}</li>`).join("") + "</ul>";
 const nameOf = id => fighters.find(x => x.id === id).name;
@@ -409,7 +414,10 @@ function render(){
   if (f) {
     const paras = f.summary.split("\n\n");
     const arch = paras[0].startsWith("Archetype:") ? paras.shift().slice(10).trim().replace(/\/\s*/g,"/ ") : "";
+    const at = fighters.indexOf(f), step = n => fighters[(at + n + fighters.length) % fighters.length];
+    const prev = step(-1), next = step(1);
     app.innerHTML = `
+    <nav class="pager" aria-label="Other characters"><a class="prev" href="#${prev.id}" aria-label="Previous character: ${esc(prev.name)}"><b aria-hidden="true">&#9664;</b><span>${esc(prev.name)}</span></a><a class="next" href="#${next.id}" aria-label="Next character: ${esc(next.name)}"><span>${esc(next.name)}</span><b aria-hidden="true">&#9654;</b></a></nav>
     <div class="char">
     <div class="intro"><h2>${esc(f.name)}</h2>${titleTag(f)}${paras.map(p=>p.startsWith("## ") ? `<h3>${esc(p.slice(3))}</h3>` : `<p>${esc(p)}</p>`).join("")}${TRAILERS[f.id] ? `<iframe class="trailer" src="https://www.youtube-nocookie.com/embed/${TRAILERS[f.id]}" title="${esc(f.name)} release trailer by KingJigglypuff" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p class="mute">Release trailer by KingJigglypuff. <a href="https://youtu.be/${TRAILERS[f.id]}">Watch on YouTube</a></p>` : f.clip ? `<video class="showcase" src="vid/${f.clip}.mp4" poster="vid/${f.clip}.jpg" autoplay muted loop playsinline preload="metadata" aria-label="${esc(f.name)} gameplay clip"></video>` : ""}</div>
     <aside class="box"><div class="renders">${COSTUMES[f.id] ? costumeArt(f) : f.images.map(i=>{ const base = `<img class="render" src="${esc(i)}" alt="${esc(f.name)} render">`; return HOVER[f.id] ? `<span class="swap pause">${base}<img class="render" src="${HOVER[f.id]}" alt=""></span>` : base; }).join("")}</div>${rows([...(arch ? [["Archetype",arch]] : []), ...Object.entries(f.stats).filter(([k]) => !k.startsWith("Landing lag"))])}</aside>
@@ -436,7 +444,8 @@ function render(){
     scrollTo(0,0);
     return;
   }
-  app.innerHTML = `<div class="reel"><video playsinline aria-label="Gameplay highlights"></video><video playsinline aria-hidden="true"></video><a href="#home"></a></div><h2>Characters</h2><input id="q" type="search" placeholder="Search characters" aria-label="Search characters"><div class="roster" id="list"></div>`;
+  const only = location.hash === "#characters";
+  app.innerHTML = (only ? "" : `<div class="reel"><video playsinline aria-label="Gameplay highlights"></video><video playsinline aria-hidden="true"></video><a href="#home"></a></div>`) + `<h2>Characters</h2><input id="q" type="search" placeholder="Search characters" aria-label="Search characters"><div class="roster" id="list"></div>`;
   const q = document.getElementById("q");
   const draw = () => {
     const hits = fighters.filter(x => x.name.toLowerCase().includes(q.value.toLowerCase()));
@@ -446,6 +455,7 @@ function render(){
   };
   q.oninput = draw;
   draw();
+  if (only) { scrollTo(0,0); return; }
   startReel(app.querySelector(".reel"));
   signature.hidden = false;
 }
