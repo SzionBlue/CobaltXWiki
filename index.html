@@ -327,7 +327,7 @@ const bullets = list => "<ul>" + list.map(c => `<li>${esc(c)}</li>`).join("") + 
 const changelogEntry = ([id, list]) => {
   const f = fighters.find(x => x.id === id);
   const src = COSTUMES[id] ? COSTUMES[id][0][1] : f.images[0];
-  return `<section class="patch"><a href="#${id}"><img src="${esc(src)}" alt="${esc(f.name)} render" loading="lazy"></a><div><h2><a href="#${id}">${esc(f.name)}</a></h2>${titleTag(f)}${bullets(list)}</div></section>`;
+  return `<section class="patch"><a href="#${id}"><img src="${esc(src)}" alt="${esc(f.name)} render" loading="lazy"></a><div><h2><a href="#${id}">${esc(f.name)}</a></h2>${bullets(list)}</div></section>`;
 };
 function startReel(box){
   const list = fighters.filter(f => f.clip);
